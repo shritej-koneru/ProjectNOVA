@@ -8,7 +8,6 @@ import { motion } from 'framer-motion';
 import Link from 'next/link';
 import { services } from '@/data/services';
 import ScrollReveal from '@/components/scroll-reveal';
-import ScrollIndicator from '@/components/scroll-indicator';
 import { GlowingEffect } from '@/components/ui/glowing-effect';
 
 const featuredServices = (() => {
@@ -28,7 +27,6 @@ const featuredServices = (() => {
 export default function HomePage() {
   return (
     <>
-      <ScrollIndicator />
       <Hero />
       <ScrollStory />
 
