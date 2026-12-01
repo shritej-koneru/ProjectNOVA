@@ -59,7 +59,7 @@ export default function ScrollStory() {
   const scene = storyScenes[activeIndex];
 
   return (
-    <section ref={containerRef} className="relative min-h-[900svh] bg-background text-foreground">
+    <section ref={containerRef} className="relative min-h-[600svh] bg-background text-foreground">
       <div className="sticky top-0 flex min-h-svh items-center">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,hsl(var(--primary)/0.20),transparent_32%),radial-gradient(circle_at_78%_72%,hsl(var(--secondary)/0.18),transparent_34%),linear-gradient(180deg,hsl(var(--background)),hsl(var(--surface)),hsl(var(--background)))]" />
         <div className="absolute inset-0 hidden bg-[url('/hero-shader.png')] bg-cover bg-center opacity-20 mix-blend-screen md:block" />

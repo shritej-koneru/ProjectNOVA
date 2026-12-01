@@ -6,6 +6,7 @@ import { services, type ServiceItem } from '@/data/services';
 import ScrollReveal from '@/components/scroll-reveal';
 import ServiceModal from '@/components/service-modal';
 import AnimatedServiceCard from '@/components/animated-service-card';
+import ServiceIcon from '@/components/service-icon';
 
 type ServiceKey = keyof typeof services;
 const categoryKeys = Object.keys(services) as ServiceKey[];
@@ -87,7 +88,7 @@ export default function Services() {
                 >
                   <AnimatedServiceCard as="button" onClick={() => setSelected(svc)} className="p-6 text-left w-full">
                     <div className="h-14 w-14 mb-4 rounded-xl bg-gradient-to-br from-primary/20 to-secondary/20 flex items-center justify-center group-hover:scale-110 transition-transform">
-                      <img src={svc.image} alt="" className="h-7 w-7 opacity-70 group-hover:opacity-100 transition-opacity" />
+                      <ServiceIcon name={svc.image} className="h-7 w-7 opacity-70 group-hover:opacity-100 transition-opacity" />
                     </div>
                     <h4 className="font-semibold text-foreground text-sm mb-2 group-hover:text-accent transition-colors">{svc.name}</h4>
                     <p className="text-sm text-muted-foreground line-clamp-3 leading-relaxed">{svc.description}</p>

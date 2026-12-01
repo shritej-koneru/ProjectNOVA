@@ -7,6 +7,8 @@ import type { MenuItem } from '@/data/menu';
 import ScrollReveal from '@/components/scroll-reveal';
 import ServiceModal from '@/components/service-modal';
 import FilterModal from '@/components/filter-modal';
+import ServiceIcon from '@/components/service-icon';
+import { Search as SearchIcon, ListFilter as FunnelIcon } from 'lucide-react';
 import type { FilterState } from '@/components/filter-modal';
 
 interface MenuItemWithSection extends MenuItem {
@@ -86,11 +88,7 @@ export default function Pricing() {
         {/* Search + Filter bar */}
         <div className="flex items-center gap-3 max-w-xl mx-auto mb-8">
           <div className="relative flex-1">
-            <img
-              src="https://api.iconify.design/ph/magnifying-glass.svg?color=%2394A3B8&height=16"
-              alt=""
-              className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 opacity-50 pointer-events-none"
-            />
+            <SearchIcon className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 opacity-50 pointer-events-none" aria-hidden="true" />
             <input
               type="text"
               placeholder="Search services..."
@@ -110,7 +108,7 @@ export default function Pricing() {
                 : 'border-surface/30 bg-surface/30 text-muted-foreground hover:border-accent/30 hover:text-accent/70'
             }`}
           >
-            <img src={`https://api.iconify.design/ph/funnel.svg?color=${hasActiveFilters ? 'E9D985' : '94A3B8'}&height=16`} alt="" className="h-4 w-4" />
+            <FunnelIcon className={`h-4 w-4 ${hasActiveFilters ? 'text-accent' : 'opacity-70'}`} aria-hidden="true" />
             Filters
             {hasActiveFilters && <span className="h-1.5 w-1.5 rounded-full bg-accent" />}
           </button>
@@ -168,7 +166,7 @@ export default function Pricing() {
                   role="listitem"
                 >
                   <div className="h-12 w-12 mb-3 rounded-xl bg-gradient-to-br from-primary/20 to-secondary/20 flex items-center justify-center group-hover:scale-110 transition-transform">
-                    <img src={item.image} alt="" className="h-6 w-6 opacity-70 group-hover:opacity-100 transition-opacity" />
+                    <ServiceIcon name={item.image} className="h-6 w-6 opacity-70 group-hover:opacity-100 transition-opacity" />
                   </div>
                   <div className="flex items-start justify-between gap-2 mb-2">
                     <h4 className="font-semibold text-foreground text-sm group-hover:text-accent transition-colors">{item.name}</h4>
@@ -225,7 +223,7 @@ export default function Pricing() {
                   className="group bg-surface/30 border border-surface/30 rounded-2xl p-6 text-left transition-all hover:border-accent/40 hover:bg-surface/60 hover:shadow-[0_8px_32px_hsl(var(--accent)/0.08)]"
                 >
                   <div className="h-14 w-14 mb-4 rounded-xl bg-gradient-to-br from-primary/20 to-secondary/20 flex items-center justify-center group-hover:scale-110 transition-transform">
-                    <img src={pkg.image} alt="" className="h-7 w-7 opacity-70 group-hover:opacity-100 transition-opacity" />
+                    <ServiceIcon name={pkg.image} className="h-7 w-7 opacity-70 group-hover:opacity-100 transition-opacity" />
                   </div>
                   <h4 className="font-semibold text-accent mb-1">{pkg.name}</h4>
                   <p className="text-accent/50 text-sm mb-3">{pkg.price}</p>

@@ -2,6 +2,13 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Disable smooth scrolling for reduced-motion users (html.scroll-smooth is set in layout) */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 :root {
   --background: 0 0% 16%;
   --foreground: 0 0% 86%;

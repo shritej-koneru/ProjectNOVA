@@ -104,6 +104,8 @@ export default function Navbar() {
                   >
                     <button
                       onClick={() => toggleByClick(nav.name)}
+                      aria-expanded={dropdownOpen}
+                      aria-haspopup="true"
                       className={`flex items-center gap-1 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
                         isActive
                           ? 'bg-accent/12 text-accent'
@@ -165,6 +167,8 @@ export default function Navbar() {
             onClick={() => setIsOpen(!isOpen)}
             className="md:hidden text-white/90 hover:text-white p-2 min-w-[44px] min-h-[44px] flex flex-col items-center justify-center gap-1"
             aria-label={isOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={isOpen}
+            aria-haspopup="true"
           >
             <span className={`block h-0.5 w-6 bg-current transition-transform ${isOpen ? 'rotate-45 translate-y-1' : ''}`} />
             <span className={`block h-0.5 w-6 bg-current transition-opacity ${isOpen ? 'opacity-0' : ''}`} />
@@ -233,6 +237,9 @@ export default function Navbar() {
             >
               {cta.text}
             </Link>
+            <div className="pt-2 flex justify-center">
+              <PaletteSwitcher />
+            </div>
           </div>
         </div>
       )}

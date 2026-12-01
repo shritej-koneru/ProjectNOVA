@@ -39,7 +39,7 @@ export default function Hero() {
   const { isLowEnd, prefersReducedMotion } = useDeviceCapabilities();
 
   return (
-    <section className="relative min-h-screen bg-background text-foreground">
+    <section className="relative min-h-screen overflow-x-clip bg-background text-foreground">
       <div className="absolute inset-0">
         <ShaderAnimation />
         {!isLowEnd && (
@@ -68,7 +68,7 @@ export default function Hero() {
               as="span"
               text="Transform Your"
               hoverText="Refresh Every"
-              fontSize="clamp(2.8rem, 8vw, 4.75rem)"
+              fontSize="clamp(min(2.8rem, 11.5vw), 8vw, 4.75rem)"
               color="#e8edf3"
               hoverPalette={["#caf0f8", "#90e0ef", "#00b4d8", "#0077b6", "#0077b6"]}
               staggerDelay={18}
@@ -81,7 +81,7 @@ export default function Hero() {
               as="span"
               text="Laptop."
               hoverText="Component."
-              fontSize="clamp(2.8rem, 8vw, 4.75rem)"
+              fontSize="clamp(min(2.8rem, 11.5vw), 8vw, 4.75rem)"
               color="#e8edf3"
               hoverPalette={["#caf0f8", "#90e0ef", "#00b4d8", "#0077b6", "#0077b6"]}
               staggerDelay={18}
@@ -94,7 +94,7 @@ export default function Hero() {
               as="span"
               text="Unlock Its"
               hoverText="Maximize Daily"
-              fontSize="clamp(2.8rem, 8vw, 4.75rem)"
+              fontSize="clamp(min(2.8rem, 11.5vw), 8vw, 4.75rem)"
               color="#0077b6"
               hoverPalette={["#03045e", "#0077b6", "#00b4d8", "#90e0ef", "#caf0f8"]}
               staggerDelay={18}
@@ -107,7 +107,7 @@ export default function Hero() {
               as="span"
               text="Potential."
               hoverText="Performance."
-              fontSize="clamp(2.8rem, 8vw, 4.75rem)"
+              fontSize="clamp(min(2.8rem, 11.5vw), 8vw, 4.75rem)"
               color="#0077b6"
               hoverPalette={["#03045e", "#0077b6", "#00b4d8", "#90e0ef", "#caf0f8"]}
               staggerDelay={18}

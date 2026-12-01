@@ -2,6 +2,7 @@
 
 import { motion, AnimatePresence } from 'framer-motion';
 import { useEffect, useRef, useCallback } from 'react';
+import ServiceIcon from '@/components/service-icon';
 
 interface ServiceModalProps {
   open: boolean;
@@ -87,7 +88,7 @@ export default function ServiceModal({ open, onClose, name, image, description }
             transition={{ type: 'spring', damping: 25, stiffness: 300 }}
           >
             <div className="relative h-48 bg-gradient-to-br from-primary/20 via-surface to-secondary/20 flex items-center justify-center">
-              <img src={image} alt={name} className="h-20 w-20 object-contain opacity-80" />
+              <ServiceIcon name={image} className="h-20 w-20 opacity-80" />
               <button
                 onClick={onClose}
                 className="absolute top-3 right-3 h-10 w-10 rounded-full bg-black/40 border border-white/10 flex items-center justify-center text-white/60 hover:text-white hover:bg-black/60 transition-colors"

@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { siteConfig } from '@/data/site-config';
+import ServiceIcon from '@/components/service-icon';
 
 const socialLinks = [
   { name: 'Instagram', href: 'https://www.instagram.com/project_novaservices/', icon: 'ph/instagram-logo' },
@@ -14,7 +15,7 @@ export default function Footer() {
       <div className="h-px bg-gradient-to-r from-transparent via-accent/40 to-transparent" />
       <div className="relative z-10 mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:gap-10 md:grid-cols-4 lg:grid-cols-5">
-          <div className="col-span-2 md:col-span-2 lg:col-span-2">
+          <div className="sm:col-span-2 md:col-span-2 lg:col-span-2">
             <Link href="/" className="flex items-center gap-3 mb-4">
               <img src="/logo.png" alt="NOVA" className="h-8 w-8 rounded-full" />
               <span className="text-lg font-bold text-accent">{siteConfig.name}</span>
@@ -30,7 +31,7 @@ export default function Footer() {
                   aria-label={s.name}
                   className="flex h-10 w-10 items-center justify-center rounded-full border border-surface/30 bg-surface/40 text-accent transition-all hover:-translate-y-0.5 hover:border-accent/30 hover:text-accent"
                 >
-                  <img src={`https://api.iconify.design/${s.icon}.svg?color=currentColor`} alt={s.name} className="h-4 w-4" />
+                  <ServiceIcon name={s.icon} className="h-4 w-4" />
                 </a>
               ))}
             </div>
@@ -63,7 +64,7 @@ export default function Footer() {
               <Link href="/contact" className="block text-sm text-muted-foreground transition-colors hover:text-accent">Get Help</Link>
               <Link href="/contact" className="block text-sm text-muted-foreground transition-colors hover:text-accent">FAQ</Link>
               <Link href="/terms" className="block text-sm text-muted-foreground transition-colors hover:text-accent">Terms</Link>
-              <Link href="/terms" className="block text-sm text-muted-foreground transition-colors hover:text-accent">Privacy</Link>
+              <Link href="/privacy" className="block text-sm text-muted-foreground transition-colors hover:text-accent">Privacy</Link>
             </nav>
           </div>
         </div>

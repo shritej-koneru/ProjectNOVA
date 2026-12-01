@@ -33,7 +33,12 @@ export const siteConfig = {
   socialLinks: [
     { name: 'Instagram', href: 'https://www.instagram.com/project_novaservices/', icon: 'ph/instagram-logo', handle: '@project_novaservices' },
     { name: 'WhatsApp', href: 'https://wa.me/919704149889', icon: 'ph/whatsapp-logo', handle: '9704149889' },
-  ]
+  ],
+  whatsappFloat: {
+    enabled: true,
+    href: 'https://wa.me/919704149889?text=Hi%20Project%20NOVA!%20I%27d%20like%20to%20book%20a%20laptop%20service.',
+    label: 'Chat with us on WhatsApp',
+  }
 };
 
 export const typography = {

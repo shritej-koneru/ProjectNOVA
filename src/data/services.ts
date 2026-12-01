@@ -1,14 +1,14 @@
-// Services data with descriptions and placeholder images
+// Services data with descriptions and bundled icon names (rendered via lucide-react ServiceIcon)
 const placeholders = {
-  windows: 'https://api.iconify.design/ph/windows-logo.svg?color=currentColor&height=60',
-  setup: 'https://api.iconify.design/ph/gear-six.svg?color=currentColor&height=60',
-  tune: 'https://api.iconify.design/ph/gauge.svg?color=currentColor&height=60',
-  brush: 'https://api.iconify.design/ph/paint-brush.svg?color=currentColor&height=60',
-  code: 'https://api.iconify.design/ph/code.svg?color=currentColor&height=60',
-  terminal: 'https://api.iconify.design/ph/terminal.svg?color=currentColor&height=60',
-  gamepad: 'https://api.iconify.design/ph/game-controller.svg?color=currentColor&height=60',
-  wrench: 'https://api.iconify.design/ph/wrench.svg?color=currentColor&height=60',
-  sparkle: 'https://api.iconify.design/ph/sparkle.svg?color=currentColor&height=60',
+  windows: 'ph/windows-logo',
+  setup: 'ph/gear-six',
+  tune: 'ph/gauge',
+  brush: 'ph/paint-brush',
+  code: 'ph/code',
+  terminal: 'ph/terminal',
+  gamepad: 'ph/game-controller',
+  wrench: 'ph/wrench',
+  sparkle: 'ph/sparkle',
 };
 
 export interface ServiceItem {

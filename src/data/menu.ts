@@ -1,5 +1,6 @@
 function icon(name: string) {
-  return `https://api.iconify.design/${name}.svg?color=currentColor&height=40`;
+  // Bundled lucide icon key (rendered via ServiceIcon) — no external requests.
+  return name;
 }
 
 function desc(name: string, detail: string) {

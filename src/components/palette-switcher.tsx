@@ -4,10 +4,26 @@ import { useState, useRef, useEffect } from 'react';
 import { palettes } from '@/data/scene-palettes';
 import { setActivePalette, derivePalette, applyPalette, getGradientColor } from '@/data/scene-palettes';
 
+const STORAGE_KEY = 'nova-palette';
+
 export default function PaletteSwitcher() {
   const [open, setOpen] = useState(false);
   const [activeIdx, setActiveIdx] = useState(0);
   const ref = useRef<HTMLDivElement>(null);
+
+  // Restore the persisted palette after mount (SSR-safe).
+  useEffect(() => {
+    try {
+      const saved = Number(localStorage.getItem(STORAGE_KEY));
+      if (Number.isInteger(saved) && saved >= 0 && saved < palettes.length) {
+        setActivePalette(saved);
+        setActiveIdx(saved);
+        applyPalette(derivePalette(getGradientColor(0)));
+      }
+    } catch {
+      // storage unavailable — keep default
+    }
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -27,12 +43,17 @@ export default function PaletteSwitcher() {
     setActivePalette(i);
     setActiveIdx(i);
     setOpen(false);
+    try {
+      localStorage.setItem(STORAGE_KEY, String(i));
+    } catch {
+      // ignore
+    }
     const p = derivePalette(getGradientColor(0));
     applyPalette(p);
   };
 
   return (
-    <div ref={ref} className="relative">
+    <div ref={ref} className="relative" data-palette-switcher>
       <button
         onClick={() => setOpen(!open)}
         className="ml-2 flex h-9 w-9 items-center justify-center rounded-lg border border-surface/20 bg-surface/40 text-muted-foreground hover:text-accent hover:border-accent/30 transition-colors"

@@ -1,3 +1,14 @@
+export const privacySection = {
+  content: [
+    'What we collect: when you book a service we collect your name, phone number, email address, college year and branch, the service you request, and the description you provide. This happens only when you submit the booking form or contact us directly.',
+    'How we use it: solely to contact you about your enquiry, schedule your service, and follow up on completion. We do not sell, rent, or share your personal information with third parties for marketing.',
+    'Remote sessions: remote services use screen-sharing tools (TeamViewer/AnyDesk). Access is limited to the session, is visible to you the entire time, and ends when the session ends.',
+    'Retention: enquiry details are kept only as long as needed to provide the service and handle follow-ups. Ask us to delete your details anytime and we will.',
+    'Your rights: you may request access to, correction of, or deletion of your personal data by emailing projectnovaservices@gmail.com.',
+    'Cookies & analytics: this site stores your palette preference and whether you dismissed the WhatsApp button in your browser (localStorage/sessionStorage). No advertising or cross-site tracking cookies are set.',
+  ],
+};
+
 // Terms data extracted from TERMS.md
 export const termsSections = [
   {

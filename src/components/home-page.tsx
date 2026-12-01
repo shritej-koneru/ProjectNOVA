@@ -9,6 +9,7 @@ import Link from 'next/link';
 import { services } from '@/data/services';
 import ScrollReveal from '@/components/scroll-reveal';
 import { GlowingEffect } from '@/components/ui/glowing-effect';
+import ServiceIcon from '@/components/service-icon';
 
 const featuredServices = (() => {
   const result: { name: string; description: string; image: string; category: string; slug: string }[] = [];
@@ -54,7 +55,7 @@ export default function HomePage() {
                   >
                     <GlowingEffect className="rounded-[inherit]" glow disabled={false} spread={18} proximity={64} inactiveZone={0.01} borderWidth={4} />
                     <div className="h-14 w-14 mb-4 rounded-xl bg-gradient-to-br from-primary/20 to-secondary/20 flex items-center justify-center group-hover:scale-110 transition-transform">
-                      <img src={svc.image} alt="" className="h-7 w-7 opacity-70 group-hover:opacity-100 transition-opacity" />
+                      <ServiceIcon name={svc.image} className="h-7 w-7 opacity-70 group-hover:opacity-100 transition-opacity" />
                     </div>
                   <div className="text-xs text-accent/60 mb-1.5 font-medium uppercase tracking-wider">{svc.category}</div>
                   <h4 className="font-semibold text-foreground text-sm mb-2 group-hover:text-accent transition-colors">{svc.name}</h4>

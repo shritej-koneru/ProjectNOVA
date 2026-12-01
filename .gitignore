@@ -79,6 +79,8 @@ tmp-verify-*.js
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+dev-server.log
+*.log
 
 # local env files
 .env*.local
